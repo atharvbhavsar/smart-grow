@@ -6,13 +6,36 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import JsonLd from "@/components/seo/JsonLd";
 import LogoAnimationVideo from "@/components/about/LogoAnimationVideo";
-
+import {
+  SITE_URL,
+  ORGANIZATION_ID,
+  buildOrganizationSchema,
+  buildFounderPersonSchema,
+  buildBreadcrumbSchema,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About Us | SmartlyGrow AI & Web Startup",
-  description: "Learn more about SmartlyGrow. We are a lean technology studio in Pune, India building high-performance Next.js websites, workflow automations, and custom AI agents.",
+  title: "About Us & Founder Ashish Jumle",
+  description:
+    "Learn about SmartlyGrow, founded by Ashish Jumle in Pune, India. We partner with businesses across website development, digital marketing, creative media, and AI automation.",
   alternates: {
-    canonical: "https://smartlygrow.in/about",
+    canonical: `${SITE_URL}/about`,
+  },
+  openGraph: {
+    title: "About SmartlyGrow | Founded by Ashish Jumle",
+    description:
+      "SmartlyGrow is a digital growth partner in Pune founded by Ashish Jumle, combining websites, digital marketing, creative production, and AI automation.",
+    url: `${SITE_URL}/about`,
+    siteName: "SmartlyGrow",
+    images: [{ url: "/logo-new.png", width: 1200, height: 630, alt: "About SmartlyGrow" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About SmartlyGrow | Founded by Ashish Jumle",
+    description:
+      "SmartlyGrow combines website development, digital marketing, creative media, and AI automation in Pune, India.",
+    images: ["/logo-new.png"],
   },
 };
 
@@ -44,35 +67,27 @@ const VALUES = [
 ];
 
 export default function About() {
+  const organizationSchema = buildOrganizationSchema();
+  const founderSchema = buildFounderPersonSchema();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", url: SITE_URL },
+    { name: "About Us", url: `${SITE_URL}/about` },
+  ]);
   const aboutSchema = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://smartlygrow.in/about/#webpage",
-    "url": "https://smartlygrow.in/about",
-    "name": "About Us | SmartlyGrow AI & Web Agency",
-    "description": "Learn more about SmartlyGrow. We are a lean technology studio in Pune, India building high-performance Next.js websites, workflow automations, and custom AI agents.",
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://smartlygrow.in"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "About",
-          "item": "https://smartlygrow.in/about"
-        }
-      ]
-    }
+    "@type": "AboutPage",
+    "@id": `${SITE_URL}/about/#webpage`,
+    url: `${SITE_URL}/about`,
+    name: "About SmartlyGrow | Founded by Ashish Jumle",
+    about: { "@id": ORGANIZATION_ID },
   };
 
   return (
     <main className="flex-1 bg-white font-sans pt-20">
       <JsonLd schema={aboutSchema} />
+      <JsonLd schema={organizationSchema} />
+      <JsonLd schema={founderSchema} />
+      <JsonLd schema={breadcrumbSchema} />
       
       {/* Hero Section */}
       <section className="py-20 lg:py-24 bg-slate-50/50 border-b border-slate-100 relative overflow-hidden">
@@ -109,7 +124,11 @@ export default function About() {
                 Whether you&apos;re just starting out and need to build your first online presence, or you&apos;re an established business looking to scale, we help you move from where you are today to where you want to be tomorrow.
               </p>
               <p className="text-slate-600 mt-3.5 text-sm sm:text-base leading-relaxed font-normal">
-                We bring together web development, AI, automation, and digital growth strategies to help businesses build their foundation, reach more customers, streamline their operations, and grow with confidence.
+                We bring together web development, AI, automation, and digital growth strategies to help businesses build their foundation, reach more customers, streamline their operations, and grow with confidence. Founded by{" "}
+                <Link href="/founder/ashish-jumle" className="font-bold text-slate-900 hover:text-blue-600 underline decoration-slate-300 underline-offset-4 transition-colors">
+                  Ashish Jumle
+                </Link>
+                , SmartlyGrow works closely with businesses from local launches to scaled digital brands.
               </p>
             </div>
 

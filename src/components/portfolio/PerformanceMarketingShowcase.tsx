@@ -47,7 +47,7 @@ export function PerformanceMarketingShowcase() {
             <div className="lg:col-span-7">
               <div
                 onClick={() => setActiveLightbox("dual")}
-                className="group relative h-[420px] sm:h-[520px] lg:h-[560px] w-full rounded-2xl overflow-hidden bg-slate-100/90 bg-grid-pattern border border-slate-200 shadow-sm cursor-pointer p-4 sm:p-6 flex items-center justify-center"
+                className="group relative h-[300px] sm:h-[520px] lg:h-[560px] w-full rounded-2xl overflow-hidden bg-slate-100/90 bg-grid-pattern border border-slate-200 shadow-sm cursor-pointer p-3 sm:p-6 flex items-center justify-center"
               >
                 {/* Top Pill Badge */}
                 <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
@@ -209,7 +209,7 @@ export function PerformanceMarketingShowcase() {
             <div className="lg:col-span-7 order-1 lg:order-2">
               <div
                 onClick={() => setActiveLightbox("/performance/performance-report-3.png")}
-                className="group relative h-[380px] sm:h-[480px] lg:h-[520px] w-full rounded-2xl overflow-hidden bg-slate-100/90 bg-grid-pattern border border-slate-200 shadow-sm cursor-pointer p-4 sm:p-6 flex items-center justify-center"
+                className="group relative h-[280px] sm:h-[480px] lg:h-[520px] w-full rounded-2xl overflow-hidden bg-slate-100/90 bg-grid-pattern border border-slate-200 shadow-sm cursor-pointer p-3 sm:p-6 flex items-center justify-center"
               >
                 {/* Top Pill Badge */}
                 <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
@@ -266,25 +266,25 @@ export function PerformanceMarketingShowcase() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="relative z-40 max-w-5xl w-full max-h-[90vh] flex items-center justify-center p-2 sm:p-4"
+              className="relative z-40 max-w-5xl w-full max-h-[90dvh] overflow-y-auto flex items-center justify-center p-2 sm:p-4"
               onClick={(e) => e.stopPropagation()}
             >
               {activeLightbox === "dual" ? (
-                <div className="flex items-center justify-center gap-3 sm:gap-6 max-h-[85vh] w-full">
-                  <div className="relative flex-1 max-w-[450px] max-h-[82vh] flex items-center justify-center">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full py-2">
+                  <div className="relative w-full sm:flex-1 max-w-[450px] flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/performance/performance-report-1.png"
                       alt="Expanded Meta Ads Report 01"
-                      className="max-h-[82vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/15"
+                      className="max-h-[65dvh] sm:max-h-[82vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/15"
                     />
                   </div>
-                  <div className="relative flex-1 max-w-[450px] max-h-[82vh] flex items-center justify-center">
+                  <div className="relative w-full sm:flex-1 max-w-[450px] flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/performance/performance-report-2.png"
                       alt="Expanded Meta Ads Report 02"
-                      className="max-h-[82vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/15"
+                      className="max-h-[65dvh] sm:max-h-[82vh] max-w-full object-contain rounded-2xl shadow-2xl border border-white/15"
                     />
                   </div>
                 </div>

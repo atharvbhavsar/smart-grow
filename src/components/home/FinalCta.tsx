@@ -100,16 +100,16 @@ export function InstagramIcon({ className = "h-7 w-7" }: { className?: string })
 // Floating Instagram widget (Left side)
 export function FloatingInstagram() {
   return (
-    <div className="fixed bottom-6 left-6 z-50">
+    <div className="fixed bottom-3.5 left-3 sm:bottom-6 sm:left-6 z-50">
       <div className="relative group">
         <a
           href="https://www.instagram.com/smartlygrow.in?utm_source=qr&igsh=MXh0Mm50OWc2Nms3aA=="
           target="_blank"
           rel="noopener noreferrer"
-          className="relative flex items-center justify-center h-12 w-12 sm:h-13 sm:w-13 rounded-2xl drop-shadow-md hover:drop-shadow-lg transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer bg-transparent p-0"
+          className="relative flex items-center justify-center h-11 w-11 sm:h-13 sm:w-13 rounded-2xl drop-shadow-md hover:drop-shadow-lg transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer bg-transparent p-0"
           aria-label="Follow us on Instagram"
         >
-          <InstagramIcon className="h-12 w-12 sm:h-13 sm:w-13 transform group-hover:rotate-6 transition-transform duration-300" />
+          <InstagramIcon className="h-11 w-11 sm:h-13 sm:w-13 transform group-hover:rotate-6 transition-transform duration-300" />
         </a>
       </div>
     </div>
@@ -142,16 +142,16 @@ export function WhatsAppIcon({ className = "h-7 w-7" }: { className?: string }) 
 // Floating WhatsApp widget (Right side)
 export function FloatingWhatsApp() {
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-3.5 right-3 sm:bottom-6 sm:right-6 z-50">
       <div className="relative group">
         <a
           href="https://wa.me/917020951401?text=Hello,%20I'm%20interested%20in%20a%20project%20with%20SmartlyGrow!"
           target="_blank"
           rel="noopener noreferrer"
-          className="relative flex items-center justify-center h-12 w-12 sm:h-13 sm:w-13 rounded-full drop-shadow-md hover:drop-shadow-lg transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer bg-transparent p-0"
+          className="relative flex items-center justify-center h-11 w-11 sm:h-13 sm:w-13 rounded-full drop-shadow-md hover:drop-shadow-lg transition-all duration-300 hover:scale-108 active:scale-95 cursor-pointer bg-transparent p-0"
           aria-label="Chat on WhatsApp"
         >
-          <WhatsAppIcon className="h-12 w-12 sm:h-13 sm:w-13 transform group-hover:-rotate-6 transition-transform duration-300" />
+          <WhatsAppIcon className="h-11 w-11 sm:h-13 sm:w-13 transform group-hover:-rotate-6 transition-transform duration-300" />
         </a>
       </div>
     </div>

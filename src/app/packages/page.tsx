@@ -4,12 +4,31 @@ import { packages } from "@/data/siteData";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Check, X, Sparkles, HelpCircle, PhoneCall } from "lucide-react";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Packages & Pricing | SmartlyGrow",
-  description: "Review our transparent pricing packages for website development, Custom SaaS development, and AI workflow automation integrations.",
+  title: "Packages & Pricing for Websites, Marketing & AI",
+  description:
+    "Review SmartlyGrow pricing packages for website design & development, social media growth, digital marketing, and AI workflow automation.",
   alternates: {
-    canonical: "https://smartlygrow.in/packages",
+    canonical: `${SITE_URL}/packages`,
+  },
+  openGraph: {
+    title: "Packages & Pricing | SmartlyGrow",
+    description:
+      "Transparent pricing models for website development, digital marketing, and AI automation pipelines.",
+    url: `${SITE_URL}/packages`,
+    siteName: "SmartlyGrow",
+    images: [{ url: "/logo-new.png", width: 1200, height: 630, alt: "SmartlyGrow Pricing Packages" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Packages & Pricing | SmartlyGrow",
+    description:
+      "Transparent pricing models for website development, digital marketing, and AI automation pipelines.",
+    images: ["/logo-new.png"],
   },
 };
 
@@ -28,8 +47,14 @@ const COMPARISON_ROWS = [
 ];
 
 export default function PackagesPage() {
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", url: SITE_URL },
+    { name: "Packages & Pricing", url: `${SITE_URL}/packages` },
+  ]);
+
   return (
     <main className="flex-1 bg-white font-sans text-left">
+      <JsonLd schema={breadcrumbSchema} />
       
       {/* Hero */}
       <section className="py-20 lg:py-24 bg-slate-50/50 border-b border-slate-100 relative">
@@ -37,7 +62,7 @@ export default function PackagesPage() {
           <span className="text-blue-600 text-xs font-bold uppercase tracking-widest bg-blue-50 px-3 py-1.5 rounded-full">
             Pricing Plans
           </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 mt-6 tracking-tight leading-tight max-w-3xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-6 tracking-tight leading-tight max-w-3xl mx-auto">
             Modular Pricing Models Built For Measured Growth
           </h1>
           <p className="text-slate-500 mt-4 text-base sm:text-lg max-w-2xl mx-auto">
@@ -134,8 +159,11 @@ export default function PackagesPage() {
             </h2>
           </div>
 
-          <div className="max-w-5xl mx-auto overflow-x-auto bg-white border border-slate-100 rounded-3xl p-4 sm:p-6 shadow-2xs">
-            <table className="w-full text-left border-collapse">
+          <p className="text-xs text-slate-400 font-semibold text-center mb-3 sm:hidden">
+            Swipe horizontally to compare plans →
+          </p>
+          <div className="max-w-5xl mx-auto overflow-x-auto bg-white border border-slate-100 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-2xs">
+            <table className="w-full min-w-[560px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-100">
                   <th className="py-4 text-xs font-bold uppercase text-slate-400 tracking-wider">Features Included</th>

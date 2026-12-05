@@ -4,7 +4,7 @@ import PortfolioClient from "@/components/portfolio/PortfolioClient";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Our Work & Portfolio | Websites, Social Growth, Ads & Real Estate | SmartlyGrow",
+  title: "Our Work & Portfolio — Websites, Social Growth, Ads & Real Estate",
   description: "Explore SmartlyGrow's visual portfolio showcasing custom Next.js websites, high-growth social media campaigns, performance marketing ads, cinematic video edits, and dedicated real estate solutions.",
   alternates: {
     canonical: "https://smartlygrow.in/portfolio",
@@ -22,6 +22,12 @@ export const metadata: Metadata = {
         alt: "SmartlyGrow Portfolio Work",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Portfolio — Work That Speaks For Itself | SmartlyGrow",
+    description: "Websites, social media management, performance marketing, video editing, and real estate growth projects.",
+    images: ["/shree-ganesha.png"],
   },
 };
 

@@ -82,11 +82,11 @@ export const teamProfiles: Record<string, TeamMemberProfile> = {
   "aashish-jhumle": {
     slug: "aashish-jhumle",
     name: "Ashish Jumle",
-    role: "Founder",
-    introduce: "Ashish is a visionary growth strategist and system architect who leads SmartlyGrow's overall business scaling pipelines, client consulting, and strategic AI integrations.",
-    introText: "Scaling businesses through AI-first automation structures and high-performance digital platforms.",
+    role: "Founder & CEO",
+    introduce: "Ashish Jumle is the Founder & CEO of SmartlyGrow, leading business growth strategy, website engineering, digital marketing, and AI automation systems in Pune, India.",
+    introText: "Great brands aren't built by chance. They're built through the right vision, strategy, and execution.",
     experienceYears: 6,
-    image: "/photo/founder.png",
+    image: "/photo/founder-ashish.jpg",
     availability: "Available for growth consulting",
     aboutText: "With over half a decade of experience in digital acquisition, system analysis, and software workflows, Ashish builds business infrastructures engineered for rapid scaling. He focuses on removing overhead, integrating modern analytics dashboards, and establishing authoritative web channels that turn random traffic into loyal corporate buyers.",
     philosophy: "Eliminate administrative bottlenecks using intelligent triggers. Let digital systems do the busywork so human talent can focus exclusively on creative scaling and strategic product iteration.",
@@ -176,14 +176,12 @@ export const teamProfiles: Record<string, TeamMemberProfile> = {
       }
     ],
     contact: {
-      email: "aashish@smartlygrow.com",
+      email: "smartlygrow.in@gmail.com",
       phone: "+917020951401",
       location: "Pune, India"
     },
     socials: {
-      linkedin: "https://linkedin.com/in/aashish-jhumle",
-      twitter: "https://x.com/aashish_jhumle",
-      website: "https://smartlygrow.com"
+      website: "https://smartlygrow.in"
     }
   },
   "janhavi": {

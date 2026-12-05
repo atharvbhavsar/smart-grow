@@ -20,13 +20,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!profile) {
     return {
-      title: "Team Member Not Found | SmartlyGrow",
+      title: "Team Member Not Found",
     };
   }
 
-  const title = `${profile.name} | ${profile.role} at SmartlyGrow Pune`;
+  const title = `${profile.name} — ${profile.role}`;
   const description = `${profile.name} is ${profile.role} at SmartlyGrow Pune. ${profile.introduce}`;
-  const canonical = `https://smartlygrow.in/team/${slug}`;
+  const canonical =
+    slug === "aashish-jhumle"
+      ? "https://smartlygrow.in/founder/ashish-jumle"
+      : `https://smartlygrow.in/team/${slug}`;
 
   return {
     title,
@@ -68,10 +71,12 @@ export default async function TeamMemberPage({ params }: Props) {
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
+    ...(slug === "aashish-jhumle" ? { "@id": "https://smartlygrow.in/founder/ashish-jumle#person" } : {}),
     "name": profile.name,
     "jobTitle": profile.role,
     "worksFor": {
       "@type": "Organization",
+      "@id": "https://smartlygrow.in/#organization",
       "name": "SmartlyGrow",
       "url": "https://smartlygrow.in",
     },

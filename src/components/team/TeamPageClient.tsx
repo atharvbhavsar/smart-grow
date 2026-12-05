@@ -102,12 +102,12 @@ export default function TeamPageClient() {
               </p>
             </div>
 
-            {/* 2-Column Grid on Mobile */}
-            <div className="grid grid-cols-2 max-w-xs sm:max-w-md md:max-w-lg mx-auto gap-3 sm:gap-6">
+            {/* 2-Column Grid on Mobile (Single col on 320px) */}
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 max-w-xs sm:max-w-md md:max-w-lg mx-auto gap-4 sm:gap-6">
               {leadershipMembers.map((member) => (
                 <Link
                   key={member.slug}
-                  href={`/team/${member.slug}`}
+                  href={member.slug === "aashish-jhumle" ? "/founder/ashish-jumle" : `/team/${member.slug}`}
                   className="group block w-full"
                 >
                   <div className="relative aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 bg-white border border-slate-200/80 cursor-pointer">
@@ -127,9 +127,9 @@ export default function TeamPageClient() {
 
                     {/* Bottom Floating Panel */}
                     <div className="absolute bottom-2 left-2 right-2 sm:bottom-3 sm:left-3 sm:right-3 bg-white/95 backdrop-blur-md px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl border border-slate-100/80 shadow-md">
-                      <h4 className="text-xs sm:text-sm font-extrabold text-slate-950 uppercase tracking-wide truncate group-hover:text-blue-600 transition-colors">
+                      <h3 className="text-xs sm:text-sm font-extrabold text-slate-950 uppercase tracking-wide truncate group-hover:text-blue-600 transition-colors">
                         {member.name}
-                      </h4>
+                      </h3>
                       <p className="text-[10px] sm:text-xs font-bold text-blue-600 uppercase tracking-widest mt-0.5">
                         {member.role}
                       </p>
@@ -162,7 +162,7 @@ export default function TeamPageClient() {
                 </div>
 
                 {/* 2-Column on Mobile, 3-Column on Tablet/Desktop for 3 members */}
-                <div className={`grid grid-cols-2 ${dept.members.length >= 3 ? "sm:grid-cols-3 max-w-2xl" : "max-w-xs sm:max-w-md md:max-w-lg"} mx-auto gap-3 sm:gap-6`}>
+                <div className={`grid grid-cols-1 min-[360px]:grid-cols-2 ${dept.members.length >= 3 ? "sm:grid-cols-3 max-w-2xl" : "max-w-xs sm:max-w-md md:max-w-lg"} mx-auto gap-4 sm:gap-6`}>
                   {dept.members.map((member) => (
                     <Link
                       key={member.slug}
@@ -186,9 +186,9 @@ export default function TeamPageClient() {
 
                         {/* Bottom Floating Panel */}
                         <div className="absolute bottom-2 left-2 right-2 sm:bottom-3 sm:left-3 sm:right-3 bg-white/95 backdrop-blur-md px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl sm:rounded-2xl border border-slate-100/80 shadow-md">
-                          <h4 className="text-xs sm:text-sm font-extrabold text-slate-950 uppercase tracking-wide truncate group-hover:text-blue-600 transition-colors">
+                          <h3 className="text-xs sm:text-sm font-extrabold text-slate-950 uppercase tracking-wide truncate group-hover:text-blue-600 transition-colors">
                             {member.name}
-                          </h4>
+                          </h3>
                           <p className="text-[10px] sm:text-xs font-bold text-blue-600 uppercase tracking-widest mt-0.5">
                             {member.role}
                           </p>

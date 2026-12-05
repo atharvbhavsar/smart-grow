@@ -20,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${BASE_URL}/founder/ashish-jumle`,
+      lastModified: TODAY,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${BASE_URL}/about`,
       lastModified: TODAY,
       changeFrequency: "monthly",
@@ -69,6 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE_URL}/terms`,
+      lastModified: TODAY,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${BASE_URL}/refund`,
       lastModified: TODAY,
       changeFrequency: "yearly",
       priority: 0.3,
@@ -126,14 +138,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // ─── 4. Dynamic Team Member Profile Pages ──────────────────────────────────
-  const teamUrls: MetadataRoute.Sitemap = Object.keys(teamProfiles).map(
-    (slug) => ({
+  const teamUrls: MetadataRoute.Sitemap = Object.keys(teamProfiles)
+    .filter((slug) => slug !== "aashish-jhumle")
+    .map((slug) => ({
       url: `${BASE_URL}/team/${slug}`,
       lastModified: TODAY,
       changeFrequency: "monthly" as const,
       priority: 0.7,
-    })
-  );
+    }));
 
   // ─── 5. Dynamic Blog Post Pages ────────────────────────────────────────────
   const blogUrls: MetadataRoute.Sitemap = blogPosts.map((post) => ({

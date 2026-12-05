@@ -13,18 +13,21 @@ const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
+  display: "swap",
 });
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["100", "200"],
+  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -37,38 +40,35 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://smartlygrow.in"),
   title: {
-    default: "Best Web Development Company in Pune | SmartlyGrow AI & Growth Studio",
-    template: "%s | SmartlyGrow"
+    default: "SmartlyGrow — Web Development, Digital Marketing & AI Growth Studio in Pune",
+    template: "%s | SmartlyGrow",
   },
-  description: "SmartlyGrow is Pune's leading AI automation & web development company. We build high-performance Next.js websites, AI agents, SEO rank systems, and custom web applications for B2B growth.",
+  description:
+    "SmartlyGrow, founded by Ashish Jumle in Pune, builds high-performance Next.js websites, social media growth systems, performance marketing, video editing, and AI automation pipelines.",
   keywords: [
-    "Best Web Development Company in Pune",
+    "SmartlyGrow",
+    "Ashish Jumle",
+    "Ashish Jumle SmartlyGrow",
     "Website Development Company Pune",
     "Web Design Company Pune",
-    "AI Automation Company Pune",
-    "AI Development Company Pune",
     "Digital Marketing Agency Pune",
-    "SEO Company Pune",
-    "Google Business Profile Optimization Pune",
-    "Website Design Services Pune",
-    "Professional Website Developer Pune",
-    "Software Development Company Pune",
-    "App Development Company Pune",
-    "Branding Agency Pune",
-    "UI UX Design Company Pune",
-    "Custom Website Development Pune",
+    "Social Media Growth & Management",
+    "Performance Marketing",
+    "Video Editing & Creative Services",
+    "AI Automation Company Pune",
     "AI Agents Pune",
-    "B2B Growth Studio Pune"
+    "Real Estate Digital Marketing",
   ],
-  authors: [{ name: "SmartlyGrow Team", url: "https://smartlygrow.in" }],
+  authors: [
+    { name: "Ashish Jumle", url: "https://smartlygrow.in/founder/ashish-jumle" },
+    { name: "SmartlyGrow Team", url: "https://smartlygrow.in/team" },
+  ],
   creator: "SmartlyGrow",
   publisher: "SmartlyGrow",
-  alternates: {
-    canonical: "https://smartlygrow.in",
-  },
   openGraph: {
-    title: "Best Web Development Company in Pune | SmartlyGrow",
-    description: "SmartlyGrow builds high-performance Next.js web applications, custom AI automation workflows, and SEO platforms engineered for rapid business scaling.",
+    title: "SmartlyGrow — Web Development, Digital Marketing & AI Growth Studio",
+    description:
+      "Founded by Ashish Jumle, SmartlyGrow helps businesses grow through website development, social media growth, performance marketing, video production, and AI automation.",
     url: "https://smartlygrow.in",
     siteName: "SmartlyGrow",
     images: [
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
         url: "/logo-new.png",
         width: 1200,
         height: 630,
-        alt: "SmartlyGrow - AI Powered Business Growth Studio",
+        alt: "SmartlyGrow — Web Development, Digital Marketing & AI Growth Studio",
       },
     ],
     locale: "en_IN",
@@ -84,8 +84,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Best Web Development Company in Pune | SmartlyGrow",
-    description: "SmartlyGrow builds high-performance Next.js web applications, custom AI automation workflows, and SEO platforms engineered for rapid business scaling.",
+    title: "SmartlyGrow — Web Development, Digital Marketing & AI Growth Studio",
+    description:
+      "Founded by Ashish Jumle in Pune. Website development, digital marketing, creative media, and AI automation solutions.",
     images: ["/logo-new.png"],
   },
   robots: {

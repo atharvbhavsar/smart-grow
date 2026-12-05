@@ -120,7 +120,7 @@ function TypingShowcase() {
 
 export function Hero() {
   return (
-    <section className="relative min-h-[80vh] sm:min-h-[85vh] flex flex-col justify-center items-center text-center pt-24 sm:pt-32 pb-12 bg-transparent overflow-hidden font-sans px-4 sm:px-5 lg:px-6 w-full max-w-full box-border">
+    <section className="relative min-h-[72vh] sm:min-h-[85vh] flex flex-col justify-center items-center text-center pt-20 sm:pt-32 pb-10 sm:pb-12 bg-transparent overflow-hidden font-sans px-4 sm:px-5 lg:px-6 w-full max-w-full box-border">
 
       {/* Contained Background Grid */}
       <div
@@ -144,9 +144,9 @@ export function Hero() {
           animation: container-glow 3s ease-in-out infinite;
         }
         .typing-box {
-          width: calc(100vw - 32px);
+          width: 100%;
           max-width: 900px;
-          min-height: 120px;
+          min-height: 112px;
           margin-left: auto;
           margin-right: auto;
           box-sizing: border-box;
@@ -155,13 +155,11 @@ export function Hero() {
         }
         @media (min-width: 640px) {
           .typing-box {
-            width: calc(100vw - 40px);
             min-height: 140px;
           }
         }
         @media (min-width: 1024px) {
           .typing-box {
-            width: min(900px, calc(100vw - 48px));
             max-width: 900px;
             min-height: 170px;
           }
@@ -219,7 +217,7 @@ export function Hero() {
           <div className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-full border-[2.5px] border-white shadow-md bg-slate-900 overflow-hidden shrink-0">
             <Image
               src="/trust-1.png"
-              alt="Client 1"
+              alt="SmartlyGrow partner client badge 1"
               width={48}
               height={48}
               quality={95}
@@ -230,7 +228,7 @@ export function Hero() {
           <div className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-full border-[2.5px] border-white shadow-md bg-slate-900 overflow-hidden shrink-0">
             <Image
               src="/trust-2.png"
-              alt="Client 2"
+              alt="SmartlyGrow partner client badge 2"
               width={48}
               height={48}
               quality={95}
@@ -241,7 +239,7 @@ export function Hero() {
           <div className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-full border-[2.5px] border-white shadow-md bg-slate-900 overflow-hidden shrink-0">
             <Image
               src="/trust-3.png"
-              alt="Client 3"
+              alt="SmartlyGrow partner client badge 3"
               width={48}
               height={48}
               quality={95}

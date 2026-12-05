@@ -7,16 +7,15 @@ interface LogoProps {
   textSizeClass?: string;
 }
 
-export function Logo({ className = "h-8", showText = true, textColorClass, textSizeClass }: LogoProps) {
+export function Logo({ className = "h-7 sm:h-8", showText = true, textColorClass, textSizeClass }: LogoProps) {
   return (
-    <div className="flex items-center gap-3 select-none group cursor-pointer">
+    <div className="flex items-center gap-2 sm:gap-3 select-none group cursor-pointer">
       {/* SVG Icon matching the logo style in the PRD image */}
       <svg
-        className={`${className} transition-transform duration-300 group-hover:scale-105`}
+        className={`${className} w-auto shrink-0 transition-transform duration-300 group-hover:scale-105`}
         viewBox="0 0 250 170"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        style={{ height: "2.2rem", width: "auto" }}
       >
         {/* Dynamic Growth Bars inside the arrow swoop */}
         <rect x="25" y="85" width="22" height="42" rx="4" fill="#0052e0" />

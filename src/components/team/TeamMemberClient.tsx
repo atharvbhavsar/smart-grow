@@ -106,7 +106,7 @@ export default function TeamMemberClient({
             {/* Avatar Image */}
             <div className="lg:col-span-4 flex justify-center">
               <div className="relative">
-                <div className="w-56 h-56 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-[28px] overflow-hidden border-4 border-white/10 shadow-2xl bg-slate-900">
+                <div className="w-48 h-48 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-[28px] overflow-hidden border-4 border-white/10 shadow-2xl bg-slate-900">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img 
                     src={profile.image} 
@@ -213,7 +213,7 @@ export default function TeamMemberClient({
           <div className="lg:col-span-8 space-y-12">
             
             {/* About & Philosophy */}
-            <section className="bg-slate-50/50 rounded-3xl p-8 border border-slate-100 space-y-6">
+            <section className="bg-slate-50/50 rounded-2xl sm:rounded-3xl p-5 sm:p-8 border border-slate-100 space-y-6">
               <span className="text-xs font-extrabold uppercase tracking-widest text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
                 Professional Bio
               </span>
@@ -267,7 +267,7 @@ export default function TeamMemberClient({
                         </p>
                       </div>
 
-                      <div className="pt-6 mt-4 border-t border-slate-100 flex items-center justify-between">
+                      <div className="pt-5 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                         <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">
                           {proj.beforeAfterMetrics.growthPercentages.revenue} Revenue Growth
                         </span>

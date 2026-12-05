@@ -32,11 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!project) {
     return {
-      title: "Project Not Found | SmartlyGrow",
+      title: "Project Not Found",
     };
   }
 
-  const title = `${project.name} | Web Development Case Study Pune | SmartlyGrow`;
+  const title = `${project.name} — Web Development Case Study`;
   const description = `${project.name}: ${project.tagline}. Learn how SmartlyGrow engineered custom Next.js architectures, high-speed UI, and conversion engines.`;
   const canonical = `https://smartlygrow.in/portfolio/website/${slug}`;
 
@@ -184,7 +184,7 @@ export default async function WebsiteProjectPage({ params }: Props) {
                   <div className="w-3 h-3 rounded-full bg-amber-500/80" />
                   <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
                 </div>
-                <div className="text-xs text-slate-400 font-mono tracking-tight">
+                <div className="text-[11px] sm:text-xs text-slate-400 font-mono tracking-tight truncate max-w-[165px] sm:max-w-md">
                   {project.liveUrl || `https://${project.slug}.com`}
                 </div>
                 <div className="w-10" />

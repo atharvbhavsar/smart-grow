@@ -492,11 +492,11 @@ export function RealEstateShowcase() {
             >
               {/* Top Bar with Title */}
               <div className="px-4 py-3 bg-black/85 backdrop-blur-md border-b border-white/10 flex items-center justify-between text-white">
-                <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-extrabold uppercase tracking-widest text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded-md border border-amber-400/30">
+                <div className="flex items-center gap-2 min-w-0 w-full">
+                  <span className="text-[9px] font-extrabold uppercase tracking-widest text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded-md border border-amber-400/30 shrink-0">
                     {selectedVideo.client}
                   </span>
-                  <h4 className="text-xs sm:text-sm font-bold text-white tracking-tight truncate max-w-[200px] sm:max-w-[260px]">
+                  <h4 className="text-xs sm:text-sm font-bold text-white tracking-tight truncate min-w-0 flex-1">
                     {selectedVideo.title}
                   </h4>
                 </div>

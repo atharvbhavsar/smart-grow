@@ -1,0 +1,45 @@
+# SmartlyGrow
+
+> SmartlyGrow is a digital growth, website development, creative media, and AI automation studio based in Pune, India, founded by Ashish Jumle.
+
+## Organization Details
+- **Brand Name**: SmartlyGrow
+- **Website**: https://smartlygrow.in
+- **Founder & CEO**: Ashish Jumle (https://smartlygrow.in/founder/ashish-jumle)
+- **Location**: Bibewadi, Pune, Maharashtra 411037, India
+- **Service Regions**: Pune, Nagpur, Maharashtra, India, and global remote clients
+- **Contact Email**: smartlygrow.in@gmail.com
+- **Phone / WhatsApp**: +91 7020951401
+- **Official Instagram**: https://www.instagram.com/smartlygrow.in/
+
+## Core Services
+
+### Business Growth (https://smartlygrow.in/services/business-growth)
+- **Website Design & Development**: Custom Next.js websites, responsive web platforms, and conversion-focused UI/UX.
+- **Social Media Management**: Content calendars, profile management, grid design, and audience engagement.
+- **Social Media Growth**: Organic reach strategy, short-form reels positioning, and follower growth campaigns.
+- **Performance Marketing**: Paid lead-generation campaigns on Meta Ads and Google Ads with measurable ROI tracking.
+
+### Creative Services (https://smartlygrow.in/services/creative-services)
+- **Video Editing**: High-retention reels, short-form edits, commercial storytelling, sound design, and color grading.
+- **Thumbnail Design**: Click-optimized visual thumbnails for video platforms.
+- **Graphic Design**: Brand creatives, social posters, carousels, and presentation visuals.
+
+### AI Solutions (https://smartlygrow.in/services/ai-solutions)
+- **AI Automation**: Automated CRM lead workflows and business process pipelines.
+- **AI Agents**: Custom conversational and customer triage agents.
+- **Data Analytics**: Dashboards tracking conversion funnels and operational metrics.
+
+### Real Estate Marketing (https://smartlygrow.in/portfolio?category=real-estate)
+- Dedicated real estate digital marketing covering Google Business Profile optimization, project websites, social media management, and targeted reel production.
+
+## Key Website Pages
+- Home: https://smartlygrow.in/
+- Founder Profile (Ashish Jumle): https://smartlygrow.in/founder/ashish-jumle
+- About SmartlyGrow: https://smartlygrow.in/about
+- Services Overview: https://smartlygrow.in/services
+- Portfolio & Case Studies: https://smartlygrow.in/portfolio
+- Packages & Pricing: https://smartlygrow.in/packages
+- Team Directory: https://smartlygrow.in/team
+- Insights Blog: https://smartlygrow.in/blog
+- Contact & Consultation: https://smartlygrow.in/contact

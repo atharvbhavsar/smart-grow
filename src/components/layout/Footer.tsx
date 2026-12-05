@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer id="footer" className="bg-white border-t border-slate-150/80 mt-auto pt-12 sm:pt-20 pb-8 font-sans overflow-hidden relative scroll-mt-10">
+    <footer id="footer" className="bg-white border-t border-slate-150/80 mt-auto pt-12 sm:pt-20 pb-20 sm:pb-8 font-sans overflow-hidden relative scroll-mt-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         
         {/* Main Footer Layout */}
@@ -30,7 +30,7 @@ export function Footer() {
           </div>
 
           {/* Right: Link grids */}
-          <div className="md:col-span-6 grid grid-cols-2 gap-8 md:pl-12">
+          <div className="md:col-span-6 grid grid-cols-2 gap-6 sm:gap-8 md:pl-12">
             
             {/* Quick Links */}
             <div>
@@ -42,13 +42,14 @@ export function Footer() {
                   { label: "Home", href: "/" },
                   { label: "Portfolio", href: "/portfolio" },
                   { label: "Services", href: "/services" },
+                  { label: "Founder: Ashish Jumle", href: "/founder/ashish-jumle" },
                   { label: "About Us", href: "/about" },
                   { label: "Contact Us", href: "/contact" }
                 ].map((link) => (
                   <li key={link.label}>
                     <Link 
                       href={link.href} 
-                      className="text-sm font-bold uppercase tracking-wider text-slate-700 hover:text-blue-600 transition-colors"
+                      className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-700 hover:text-blue-600 transition-colors inline-block py-1"
                     >
                       {link.label}
                     </Link>
@@ -64,6 +65,8 @@ export function Footer() {
               </p>
               <ul className="space-y-2.5">
                 {[
+                  { label: "Packages", href: "/packages" },
+                  { label: "Our Team", href: "/team" },
                   { label: "Blogs", href: "/blog" },
                   { label: "Terms & Conditions", href: "/terms" },
                   { label: "Privacy Policy", href: "/privacy" },
@@ -72,7 +75,7 @@ export function Footer() {
                   <li key={link.label}>
                     <Link 
                       href={link.href} 
-                      className="text-sm font-bold uppercase tracking-wider text-slate-700 hover:text-blue-600 transition-colors"
+                      className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-700 hover:text-blue-600 transition-colors inline-block py-1"
                     >
                       {link.label}
                     </Link>

@@ -157,18 +157,26 @@
 
   html {
     @apply font-sans;
-    font-size: 17.5px;
+    font-size: 16px;
     width: 100%;
     max-width: 100%;
+    overflow-x: clip;
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
     box-sizing: border-box;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 17.5px;
+    }
   }
 
   body {
     @apply bg-background text-foreground;
     width: 100%;
     max-width: 100%;
+    overflow-x: clip;
     position: relative;
     box-sizing: border-box;
     -webkit-font-smoothing: antialiased;

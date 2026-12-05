@@ -3,50 +3,68 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServiceCategoryClient from "@/components/services/ServiceCategoryClient";
 import JsonLd from "@/components/seo/JsonLd";
+import { LOCAL_BUSINESS_ID, SITE_URL, buildBreadcrumbSchema } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ category: string }>;
 }
 
-const META_MAP: Record<string, { title: string; description: string; keywords: string[] }> = {
+const META_MAP: Record<string, { title: string; label: string; description: string; keywords: string[]; offers: string[] }> = {
   "business-growth": {
-    title: "Website Development & Business Growth Services in Pune | SmartlyGrow",
-    description: "Scale your business with Pune's premier web development company. Custom Next.js web design, local SEO dominance, Google Business Profile optimization, and conversion platforms.",
+    title: "Website Development, Social Media & Performance Marketing",
+    label: "Business Growth",
+    description:
+      "Scale your business with SmartlyGrow's Business Growth services in Pune: Website Design & Development, Social Media Management, Social Media Growth, and Performance Marketing.",
     keywords: [
+      "Website Design & Development",
+      "Social Media Management",
+      "Social Media Growth",
+      "Performance Marketing",
       "Website Development Company Pune",
-      "Web Design Company Pune",
-      "Best Web Development Company in Pune",
       "Digital Marketing Agency Pune",
-      "SEO Services Pune"
-    ]
+    ],
+    offers: [
+      "Website Design & Development",
+      "Social Media Management",
+      "Social Media Growth",
+      "Performance Marketing",
+    ],
   },
   "creative-services": {
-    title: "Creative Services & Branding Company in Pune | SmartlyGrow",
-    description: "Elevate your brand with high-retention video editing, visual design systems, custom thumbnail art, and brand identity design in Pune.",
+    title: "Video Editing, Thumbnail Design & Graphic Design",
+    label: "Creative Services",
+    description:
+      "Elevate your brand with high-retention Video Editing, click-focused Thumbnail Design, and custom Graphic Design services from SmartlyGrow in Pune.",
     keywords: [
-      "Branding Agency Pune",
-      "UI UX Design Company Pune",
-      "Video Editing Services Pune",
-      "Graphic Design Company Pune"
-    ]
+      "Video Editing",
+      "Thumbnail Design",
+      "Graphic Design",
+      "Creative Services Pune",
+      "Reel Editing Studio",
+    ],
+    offers: ["Video Editing", "Thumbnail Design", "Graphic Design"],
   },
   "ai-solutions": {
-    title: "AI Automation & AI Development Company in Pune | SmartlyGrow",
-    description: "Deploy autonomous AI agents, automated CRM lead qualifying workflows, custom LLM models, and intelligence engines built by Pune's leading AI development company.",
+    title: "AI Automation, AI Agents & Data Analytics",
+    label: "AI Solutions",
+    description:
+      "Streamline workflows and operations with AI Automation pipelines, autonomous AI Agents, and live Data Analytics dashboards built by SmartlyGrow in Pune.",
     keywords: [
+      "AI Automation",
+      "AI Agents",
+      "Data Analytics",
       "AI Automation Company Pune",
       "AI Development Company Pune",
-      "AI Agents Pune",
-      "Software Development Company Pune"
-    ]
-  }
+    ],
+    offers: ["AI Automation", "AI Agents", "Data Analytics"],
+  },
 };
 
 export async function generateStaticParams() {
   return [
     { category: "business-growth" },
     { category: "creative-services" },
-    { category: "ai-solutions" }
+    { category: "ai-solutions" },
   ];
 }
 
@@ -56,11 +74,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!meta) {
     return {
-      title: "Service Category Not Found | SmartlyGrow",
+      title: "Service Category Not Found",
     };
   }
 
-  const canonical = `https://smartlygrow.in/services/${category}`;
+  const canonical = `${SITE_URL}/services/${category}`;
 
   return {
     title: meta.title,
@@ -70,20 +88,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical,
     },
     openGraph: {
-      title: meta.title,
+      title: `${meta.title} | SmartlyGrow`,
       description: meta.description,
       url: canonical,
       type: "website",
       images: [
         {
           url: "/logo-new.png",
-          alt: `${meta.title} - SmartlyGrow Pune`,
+          alt: `${meta.label} — SmartlyGrow`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: meta.title,
+      title: `${meta.title} | SmartlyGrow`,
       description: meta.description,
       images: ["/logo-new.png"],
     },
@@ -101,52 +119,36 @@ export default async function ServiceCategoryPage({ params }: Props) {
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "name": meta.label,
     "serviceType": meta.title,
+    "description": meta.description,
+    "url": `${SITE_URL}/services/${category}`,
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "SmartlyGrow - Best Web Development & AI Company in Pune",
-      "url": "https://smartlygrow.in",
-      "telephone": "+917020951401",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Bibewadi",
-        "addressLocality": "Pune",
-        "addressRegion": "Maharashtra",
-        "postalCode": "411037",
-        "addressCountry": "IN"
-      }
+      "@id": LOCAL_BUSINESS_ID,
     },
-    "areaServed": {
-      "@type": "City",
-      "name": "Pune"
+    "areaServed": [
+      { "@type": "City", "name": "Pune" },
+      { "@type": "City", "name": "Nagpur" },
+      { "@type": "Country", "name": "India" },
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": `${meta.label} Offerings`,
+      "itemListElement": meta.offers.map((offerName) => ({
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": offerName,
+        },
+      })),
     },
-    "description": meta.description
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://smartlygrow.in"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Services",
-        "item": "https://smartlygrow.in/services"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": meta.title,
-        "item": `https://smartlygrow.in/services/${category}`
-      }
-    ]
-  };
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: "Home", url: SITE_URL },
+    { name: "Services", url: `${SITE_URL}/services` },
+    { name: meta.label, url: `${SITE_URL}/services/${category}` },
+  ]);
 
   return (
     <>

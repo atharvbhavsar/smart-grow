@@ -1080,9 +1080,9 @@ export const blogPosts: BlogPost[] = [
     date: "May 29, 2026",
     readTime: "8 min read",
     author: {
-      name: "Aashish Jhumle",
-      role: "Founder",
-      avatar: "/photo/founder.png"
+      name: "Ashish Jumle",
+      role: "Founder & CEO",
+      avatar: "/photo/founder-ashish.jpg"
     }
   }
 ];
@@ -1117,25 +1117,4 @@ export const testimonials: Testimonial[] = [
   }
 ];
 
-export const faqData = [
-  {
-    question: "What exactly is an 'AI-powered business growth startup'?",
-    answer: "Unlike traditional firms that only design graphics or write static pages, we integrate advanced artificial intelligence directly into your digital platforms. This means building sites that load in sub-seconds, setting up AI automation pipelines that handle manual admin work, and configuring custom AI agents that qualify leads and answer support queries 24/7."
-  },
-  {
-    question: "Do you offer custom pricing and package iterations?",
-    answer: "Yes, our starter, growth, and enterprise packages are baseline indicators. During our free discovery call, we audit your tools and requirements to construct a tailored proposal matching your timeline and target budgets."
-  },
-  {
-    question: "Who will support and update our systems post-launch?",
-    answer: "We offer dedicated post-launch support windows (up to 30 days) with all development projects. You can also opt for our monthly growth packages where we monitor server performance, optimize SEO ranks, publish fresh content, and calibrate your AI models regularly."
-  },
-  {
-    question: "Will our team be able to edit page contents easily?",
-    answer: "Absolutely. We build marketing sites with options for structured headless CMS platforms (like Sanity, Strapi, or Contentful). This allows your copywriters and marketing teams to edit text, publish articles, and update images without touching code."
-  },
-  {
-    question: "How do we get started with SmartlyGrow?",
-    answer: "Click any of our 'Book a Free Consultation' buttons to fill out a short brief about your project. From there, you can choose a convenient slot on our calendar for a 30-minute discovery call where we map out a solution blueprint."
-  }
-];
+export { CORE_FAQ_ITEMS as faqData } from "@/lib/seo";

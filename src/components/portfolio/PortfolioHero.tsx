@@ -64,7 +64,7 @@ export function PortfolioHero({
                 <button
                   key={cat.id}
                   onClick={() => onSelectCategory(cat.id)}
-                  className={`relative flex items-center gap-2 px-3.5 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                  className={`relative flex items-center gap-2 px-3 sm:px-5 py-2.5 min-h-[44px] rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                     isActive
                       ? "bg-slate-950 text-white shadow-md shadow-slate-950/20"
                       : "text-slate-600 hover:text-slate-950 hover:bg-white/70"

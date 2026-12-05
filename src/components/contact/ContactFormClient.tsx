@@ -19,12 +19,24 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
-function ContactFormContent() {
+function ContactParamsSync({
+  onParams,
+}: {
+  onParams: (service: string, features: string) => void;
+}) {
   const searchParams = useSearchParams();
-  const [submitted, setSubmitted] = useState(false);
-
   const defaultService = searchParams.get("type") || searchParams.get("plan") || "";
   const defaultFeatures = searchParams.get("features") || "";
+
+  useEffect(() => {
+    onParams(defaultService, defaultFeatures);
+  }, [defaultService, defaultFeatures, onParams]);
+
+  return null;
+}
+
+export default function ContactFormClient() {
+  const [submitted, setSubmitted] = useState(false);
 
   const {
     register,
@@ -38,21 +50,23 @@ function ContactFormContent() {
       email: "",
       phone: "",
       company: "",
-      service: defaultService,
-      message: defaultFeatures 
-        ? `Hi, I estimated my project using your calculator. Selected addons: ${defaultFeatures}.` 
-        : "",
+      service: "",
+      message: "",
     },
   });
 
-  useEffect(() => {
-    if (defaultService) {
-      setValue("service", defaultService);
-    }
-    if (defaultFeatures) {
-      setValue("message", `Hi, I estimated my project using your calculator. Selected addons: ${defaultFeatures}.`);
-    }
-  }, [defaultService, defaultFeatures, setValue]);
+  const handleParams = React.useCallback(
+    (service: string, features: string) => {
+      if (service) setValue("service", service);
+      if (features) {
+        setValue(
+          "message",
+          `Hi, I estimated my project using your calculator. Selected addons: ${features}.`
+        );
+      }
+    },
+    [setValue]
+  );
 
   const onSubmit = async (data: ContactFormValues) => {
     try {
@@ -79,13 +93,16 @@ function ContactFormContent() {
 
   return (
     <main className="flex-1 bg-white font-sans pt-20">
+      <Suspense fallback={null}>
+        <ContactParamsSync onParams={handleParams} />
+      </Suspense>
       {/* Hero Section */}
       <section className="py-16 sm:py-24 bg-slate-50/50 border-b border-slate-100 relative">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-blue-600 text-xs font-bold uppercase tracking-widest bg-blue-50 px-3.5 py-1.5 rounded-full">
             Free Consultation
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 mt-6 tracking-tight leading-tight max-w-3xl mx-auto">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 mt-6 tracking-tight leading-tight max-w-3xl mx-auto">
             Book A Discovery Session With Our Engineers
           </h1>
           <p className="text-slate-500 mt-4 text-base sm:text-lg max-w-2xl mx-auto">
@@ -207,7 +224,7 @@ function ContactFormContent() {
                       <input
                         {...register("name")}
                         placeholder="John Doe"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-base sm:text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white min-h-[44px]"
                       />
                       {errors.name && (
                         <p className="text-xs text-rose-500 font-bold">{errors.name.message}</p>
@@ -223,7 +240,7 @@ function ContactFormContent() {
                         {...register("email")}
                         type="email"
                         placeholder="john@company.com"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-base sm:text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white min-h-[44px]"
                       />
                       {errors.email && (
                         <p className="text-xs text-rose-500 font-bold">{errors.email.message}</p>
@@ -240,7 +257,7 @@ function ContactFormContent() {
                       <input
                         {...register("phone")}
                         placeholder="+91 98765 43210"
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-base sm:text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white min-h-[44px]"
                       />
                       {errors.phone && (
                         <p className="text-xs text-rose-500 font-bold">{errors.phone.message}</p>
@@ -255,7 +272,7 @@ function ContactFormContent() {
                       <input
                         {...register("company")}
                         placeholder="Acme Inc."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white"
+                        className="w-full px-4 py-3 rounded-xl border border-slate-200 text-base sm:text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white min-h-[44px]"
                       />
                     </div>
                   </div>
@@ -267,7 +284,7 @@ function ContactFormContent() {
                     </label>
                     <select
                       {...register("service")}
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-base sm:text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white min-h-[44px]"
                     >
                       <option value="">Select a service focus...</option>
                       <option value="Web / App Development">Web / App Development</option>
@@ -291,7 +308,7 @@ function ContactFormContent() {
                       {...register("message")}
                       rows={4}
                       placeholder="Tell us about your target goals, timeline, or current bottlenecks..."
-                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 text-base sm:text-sm font-medium focus:outline-none focus:border-blue-600 transition-colors bg-white min-h-[44px]"
                     />
                     {errors.message && (
                       <p className="text-xs text-rose-500 font-bold">{errors.message.message}</p>
@@ -314,13 +331,5 @@ function ContactFormContent() {
         </div>
       </section>
     </main>
-  );
-}
-
-export default function ContactFormClient() {
-  return (
-    <Suspense fallback={<div className="min-h-screen pt-28 text-center text-slate-400">Loading consultation form...</div>}>
-      <ContactFormContent />
-    </Suspense>
   );
 }

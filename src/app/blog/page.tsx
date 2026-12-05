@@ -3,7 +3,7 @@ import BlogListClient from "@/components/blog/BlogListClient";
 import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Blog & Insights | AI, Web Development & Business Growth | SmartlyGrow",
+  title: "Blog & Insights on Web Development, Marketing & AI",
   description:
     "Expert guides on AI automation, Next.js performance, SEO strategy, and B2B business growth. Published by SmartlyGrow — India's leading AI & web startup.",
   keywords: [

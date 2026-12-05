@@ -14,6 +14,7 @@ import {
   ChevronRight,
   CheckCircle2
 } from "lucide-react";
+import { ReadyToGrowCtaCard } from "./ReadyToGrowCta";
 
 // Types
 interface ServiceCategory {
@@ -38,9 +39,9 @@ const categoriesData: ServiceCategory[] = [
     icon: TrendingUp,
     services: [
       "Website Design & Development",
-      "Strong Online Presence",
+      "Social Media Management",
       "Social Media Growth",
-      "Social Media Management"
+      "Performance Marketing"
     ],
     buttonText: "Get Started",
     buttonClass: "bg-slate-950 text-white hover:bg-slate-900 shadow-md shadow-slate-950/10",
@@ -64,7 +65,7 @@ const categoriesData: ServiceCategory[] = [
   {
     title: "AI Solutions",
     slug: "ai-solutions",
-    href: "/#footer",
+    href: "/services/ai-solutions",
     description: "Streamline operations, automate customer support, and extract intelligence with autonomous intelligence agents.",
     icon: Cpu,
     services: [
@@ -154,7 +155,13 @@ const categoryDetails: {
   ]
 };
 
-export function ServicesGrid() {
+export function ServicesGrid({
+  showCta = true,
+  asH1 = false,
+}: {
+  showCta?: boolean;
+  asH1?: boolean;
+}) {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | null>(null);
 
   React.useEffect(() => {
@@ -201,15 +208,27 @@ export function ServicesGrid() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-96 h-28 bg-blue-500/10 blur-3xl rounded-full pointer-events-none -z-10" />
 
           {/* Main Title - Strictly ONLY "Our Services" */}
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight"
-          >
-            Our <span className="text-blue-600">Services</span>
-          </motion.h2>
+          {asH1 ? (
+            <motion.h1
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight"
+            >
+              Our <span className="text-blue-600">Services</span>
+            </motion.h1>
+          ) : (
+            <motion.h2
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-950 tracking-tight"
+            >
+              Our <span className="text-blue-600">Services</span>
+            </motion.h2>
+          )}
 
           {/* Glowing Animated Divider */}
           <div className="flex items-center justify-center gap-2 mt-4">
@@ -234,7 +253,7 @@ export function ServicesGrid() {
                 <motion.div
                   variants={cardVariants}
                   whileHover={{ y: -6 }}
-                  className="group relative bg-white border border-slate-200/80 hover:border-blue-500/40 rounded-[32px] p-8 sm:p-9 shadow-sm hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300 flex flex-col justify-between cursor-pointer overflow-hidden h-full"
+                  className="group relative bg-white border border-slate-200/80 hover:border-blue-500/40 rounded-3xl sm:rounded-[32px] p-6 sm:p-8 lg:p-9 shadow-sm hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300 flex flex-col justify-between cursor-pointer overflow-hidden h-full"
                 >
                   {/* Subtle Top Accent Glow on Hover */}
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -320,7 +339,7 @@ export function ServicesGrid() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ type: "spring", duration: 0.4 }}
-                className="relative bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col z-10 overflow-hidden font-sans"
+                className="relative bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[90dvh] flex flex-col z-10 overflow-hidden font-sans"
               >
                 {/* Sticky Header */}
                 <div className="sticky top-0 bg-white z-20 px-6 sm:px-8 pt-6 sm:pt-8 pb-4 border-b border-slate-100 flex items-center justify-between gap-4">
@@ -407,8 +426,9 @@ export function ServicesGrid() {
                     href={`https://wa.me/917020951401?text=Hello,%20I'm%20interested%20in%20your%20${encodeURIComponent(activeCategory.title)}%20services!`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition-colors shadow-xs cursor-pointer text-center"
+                    className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs transition-colors shadow-xs cursor-pointer text-center min-h-[44px]"
                   >
+                    Book Free Consultation
                   </a>
                 </div>
               </motion.div>
@@ -417,43 +437,7 @@ export function ServicesGrid() {
         </AnimatePresence>
 
         {/* Section Call-to-Action with Subtle Premium Grid Background */}
-        <div className="relative mt-20 sm:mt-24 max-w-4xl mx-auto text-center rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-14 overflow-hidden shadow-xs">
-          {/* Subtle Grid Pattern Overlay */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-40"
-            style={{
-              backgroundImage: `
-                linear-gradient(to right, rgba(59, 130, 246, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(59, 130, 246, 0.08) 1px, transparent 1px)
-              `,
-              backgroundSize: "24px 24px",
-              maskImage: "radial-gradient(ellipse 75% 75% at 50% 50%, black 30%, transparent 100%)",
-              WebkitMaskImage: "radial-gradient(ellipse 75% 75% at 50% 50%, black 30%, transparent 100%)",
-            }}
-          />
-
-          {/* Subtle Ambient Radial Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-40 bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-indigo-500/10 blur-3xl rounded-full pointer-events-none" />
-
-          <div className="relative z-10">
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 tracking-tight">
-              Ready to Grow Your Business?
-            </h3>
-            <p className="text-slate-500 mt-3 text-sm sm:text-base max-w-lg mx-auto leading-relaxed font-medium">
-              Let&apos;s discuss your goals and build the right digital solution for your business.
-            </p>
-            <div className="flex justify-center mt-8">
-              <a
-                href="https://wa.me/917020951401?text=Hello,%20I%20want%20to%20book%20a%20free%20growth%20consultation!"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full sm:w-auto px-8 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-sm hover:shadow-lg hover:shadow-blue-500/25 cursor-pointer text-center"
-              >
-                Book a Free Consultation
-              </a>
-            </div>
-          </div>
-        </div>
+        {showCta && <ReadyToGrowCtaCard className="mt-20 sm:mt-24" />}
 
       </div>
     </section>

@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!project) {
     return {
-      title: "Case Study Not Found | SmartlyGrow",
+      title: "Case Study Not Found",
     };
   }
 
-  const title = `${project.companyName} Case Study | Web Development & AI Pune | SmartlyGrow`;
-  const description = `${project.companyName}: ${project.tagline}. Explore how SmartlyGrow engineered Next.js web systems and AI automation for verified client impact.`;
+  const title = `${project.companyName} Case Study`;
+  const description = `${project.companyName}: ${project.tagline}. Explore how SmartlyGrow engineered custom digital solutions and growth strategies.`;
   const canonical = `https://smartlygrow.in/portfolio/${id}`;
 
   return {

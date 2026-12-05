@@ -2,17 +2,18 @@ import React from "react";
 import type { Metadata } from "next";
 import ContactFormClient from "@/components/contact/ContactFormClient";
 import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL, buildProfessionalServiceSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Book a Free Consultation | Web Development & AI Company Pune | SmartlyGrow",
-  description: "Schedule a free 30-minute technical discovery call with SmartlyGrow Pune. Audit your website load speed, custom Next.js architecture, local SEO rankings, or AI automation pipelines.",
+  title: "Book a Free Consultation — Contact Us",
+  description: "Schedule a free consultation with SmartlyGrow in Pune. Discuss your website build, social media growth, performance marketing, video production, or AI automation.",
   alternates: {
-    canonical: "https://smartlygrow.in/contact",
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: "Book a Free Consultation | SmartlyGrow Pune",
-    description: "Schedule a free 30-minute technical discovery call with SmartlyGrow Pune. Audit your website speed, custom Next.js architecture, or AI automation pipelines.",
-    url: "https://smartlygrow.in/contact",
+    description: "Contact SmartlyGrow in Bibewadi, Pune via form, email (smartlygrow.in@gmail.com), or WhatsApp (+91 7020951401).",
+    url: `${SITE_URL}/contact`,
     siteName: "SmartlyGrow",
     images: [
       {
@@ -22,6 +23,12 @@ export const metadata: Metadata = {
         alt: "SmartlyGrow Contact Consultation Pune",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Book a Free Consultation | SmartlyGrow",
+    description: "Contact SmartlyGrow in Pune for websites, marketing, video production, and AI automation.",
+    images: ["/logo-new.png"],
   },
 };
 
@@ -51,27 +58,7 @@ export default function ContactPage() {
     }
   };
 
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "SmartlyGrow - Best Web Development & AI Company in Pune",
-    "url": "https://smartlygrow.in",
-    "telephone": "+917020951401",
-    "email": "smartlygrow.in@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Bibewadi",
-      "addressLocality": "Pune",
-      "addressRegion": "Maharashtra",
-      "postalCode": "411037",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 18.5362,
-      "longitude": 73.8930
-    }
-  };
+  const localBusinessSchema = buildProfessionalServiceSchema();
 
   return (
     <>

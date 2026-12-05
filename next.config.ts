@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/team/aashish-jhumle",
+        destination: "/founder/ashish-jumle",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

@@ -208,27 +208,27 @@ export function SocialMediaShowcase() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2 }}
-              className="relative z-40 max-w-4xl w-full max-h-[88vh] flex items-center justify-center p-2 sm:p-4"
+              className="relative z-40 max-w-4xl w-full max-h-[88dvh] overflow-y-auto flex items-center justify-center p-2 sm:p-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-center gap-3 sm:gap-8 max-h-[82vh] w-full">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 w-full py-2">
                 {/* Left: Full Profile Screen */}
-                <div className="relative flex-1 max-w-[320px] max-h-[80vh] flex items-center justify-center">
+                <div className="relative w-full sm:flex-1 max-w-[320px] flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={selectedClient.profileImage}
                     alt={`${selectedClient.name} Profile Screen`}
-                    className="max-h-[80vh] max-w-full object-contain rounded-2xl sm:rounded-3xl shadow-2xl border border-white/20"
+                    className="max-h-[65dvh] sm:max-h-[80vh] max-w-full object-contain rounded-2xl sm:rounded-3xl shadow-2xl border border-white/20"
                   />
                 </div>
 
                 {/* Right: Full Video Reels Feed Screen */}
-                <div className="relative flex-1 max-w-[320px] max-h-[80vh] flex items-center justify-center">
+                <div className="relative w-full sm:flex-1 max-w-[320px] flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={selectedClient.reelsImage}
                     alt={`${selectedClient.name} Video Reels Feed`}
-                    className="max-h-[80vh] max-w-full object-contain rounded-2xl sm:rounded-3xl shadow-2xl border border-white/20"
+                    className="max-h-[65dvh] sm:max-h-[80vh] max-w-full object-contain rounded-2xl sm:rounded-3xl shadow-2xl border border-white/20"
                   />
                 </div>
               </div>

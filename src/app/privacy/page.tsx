@@ -2,10 +2,19 @@ import React from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | SmartlyGrow",
-  description: "Read the Privacy Policy of SmartlyGrow to understand how we protect and manage your data.",
+  title: "Privacy Policy",
+  description:
+    "Read the Privacy Policy of SmartlyGrow to understand how client inquiries, contact submissions, and website analytics data are handled.",
   alternates: {
     canonical: "https://smartlygrow.in/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | SmartlyGrow",
+    description: "How SmartlyGrow collects, protects, and uses inquiry and analytics data.",
+    url: "https://smartlygrow.in/privacy",
+    siteName: "SmartlyGrow",
+    images: [{ url: "/logo-new.png", width: 1200, height: 630, alt: "SmartlyGrow Privacy Policy" }],
+    type: "website",
   },
 };
 

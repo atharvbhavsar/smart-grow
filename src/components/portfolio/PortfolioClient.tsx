@@ -12,11 +12,13 @@ import { BrandingCreativeShowcase } from "./BrandingCreativeShowcase";
 import { FinalCta } from "@/components/home/FinalCta";
 import { motion, AnimatePresence } from "framer-motion";
 
-function PortfolioMainContent() {
+function PortfolioQuerySync({
+  onCategoryParam,
+}: {
+  onCategoryParam: (cat: PortfolioCategory) => void;
+}) {
   const searchParams = useSearchParams();
   const catParam = searchParams.get("category");
-
-  const [activeCategory, setActiveCategory] = useState<PortfolioCategory>("website");
 
   useEffect(() => {
     if (catParam) {
@@ -28,14 +30,19 @@ function PortfolioMainContent() {
         normalized === "video-editing" ||
         normalized === "real-estate"
       ) {
-        setActiveCategory(normalized as PortfolioCategory);
+        onCategoryParam(normalized as PortfolioCategory);
       }
     }
-  }, [catParam]);
+  }, [catParam, onCategoryParam]);
+
+  return null;
+}
+
+export default function PortfolioClient() {
+  const [activeCategory, setActiveCategory] = useState<PortfolioCategory>("website");
 
   const handleSelectCategory = (cat: PortfolioCategory) => {
     setActiveCategory(cat);
-    // Smooth scroll to work container if needed
     const container = document.getElementById("portfolio-showcase-container");
     if (container) {
       container.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -44,6 +51,10 @@ function PortfolioMainContent() {
 
   return (
     <main className="flex-1 bg-white font-sans text-left min-h-screen">
+      <Suspense fallback={null}>
+        <PortfolioQuerySync onCategoryParam={setActiveCategory} />
+      </Suspense>
+
       {/* Portfolio Hero with 5 Navigation Tabs */}
       <PortfolioHero
         activeCategory={activeCategory}
@@ -121,13 +132,5 @@ function PortfolioMainContent() {
       {/* Final Commercial CTA */}
       <FinalCta />
     </main>
-  );
-}
-
-export default function PortfolioClient() {
-  return (
-    <Suspense fallback={<div className="min-h-screen pt-32 text-center text-slate-400 font-sans">Loading SmartlyGrow portfolio...</div>}>
-      <PortfolioMainContent />
-    </Suspense>
   );
 }

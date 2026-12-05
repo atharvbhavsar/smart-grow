@@ -2,10 +2,19 @@ import React from "react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | SmartlyGrow",
-  description: "Read the Terms & Conditions of SmartlyGrow to understand our project delivery pipelines, SLA commitments, and terms of service.",
+  title: "Terms & Conditions",
+  description:
+    "Read the Terms & Conditions of SmartlyGrow covering client project deliverables, intellectual property ownership, and service terms.",
   alternates: {
     canonical: "https://smartlygrow.in/terms",
+  },
+  openGraph: {
+    title: "Terms & Conditions | SmartlyGrow",
+    description: "Project delivery pipelines, intellectual property ownership, and terms of service at SmartlyGrow.",
+    url: "https://smartlygrow.in/terms",
+    siteName: "SmartlyGrow",
+    images: [{ url: "/logo-new.png", width: 1200, height: 630, alt: "SmartlyGrow Terms and Conditions" }],
+    type: "website",
   },
 };
 

@@ -4,25 +4,17 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        // Allow all bots to crawl public content
+        // Allow public pages and static assets while blocking private admin & API endpoints
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/admin/",
-          "/api/",
-          "/_next/",
-          "/admin/dashboard",
-          "/admin/seo",
-        ],
+        disallow: ["/admin/", "/api/"],
       },
       {
-        // Google Search — full access to all public pages
         userAgent: "Googlebot",
         allow: "/",
         disallow: ["/admin/", "/api/"],
       },
       {
-        // Bing / Microsoft Bot — full access
         userAgent: "Bingbot",
         allow: "/",
         disallow: ["/admin/", "/api/"],

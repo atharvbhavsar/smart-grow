@@ -3,26 +3,27 @@ import type { Metadata } from "next";
 import TeamPageClient from "@/components/team/TeamPageClient";
 import JsonLd from "@/components/seo/JsonLd";
 import { teamProfiles } from "@/data/teamData";
+import { FOUNDER_ID, ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Our Team | People Behind the Work | SmartlyGrow Pune",
+  title: "Our Team — People Behind the Work",
   description:
-    "Meet the leadership, marketing, and development team at SmartlyGrow. Meet the founders, systems architects, and designers engineering digital growth systems in Pune.",
+    "Meet Founder & CEO Ashish Jumle and the leadership, marketing, and development team at SmartlyGrow in Pune.",
   alternates: {
-    canonical: "https://smartlygrow.in/team",
+    canonical: `${SITE_URL}/team`,
   },
   openGraph: {
     title: "Our Team | SmartlyGrow Digital & AI Studio Pune",
     description:
-      "Meet the leadership, marketing, and engineering experts behind SmartlyGrow. Discover the developers, designers, and growth architects building high-performance digital systems.",
-    url: "https://smartlygrow.in/team",
+      "Meet Founder & CEO Ashish Jumle and the developers, marketers, and designers building high-performance digital systems at SmartlyGrow.",
+    url: `${SITE_URL}/team`,
     siteName: "SmartlyGrow",
     images: [
       {
-        url: "/photo/founder.png",
-        width: 1200,
-        height: 630,
-        alt: "SmartlyGrow Leadership Team - Pune",
+        url: "/photo/founder-ashish.jpg",
+        width: 1024,
+        height: 940,
+        alt: "Ashish Jumle and the SmartlyGrow Leadership Team",
       },
     ],
     locale: "en_IN",
@@ -32,8 +33,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Our Team | SmartlyGrow Pune",
     description:
-      "Meet the leadership, marketing, and engineering team bringing strategy, creativity, and AI automation to modern businesses.",
-    images: ["/photo/founder.png"],
+      "Meet Founder & CEO Ashish Jumle and the SmartlyGrow marketing, creative, and engineering team.",
+    images: ["/photo/founder-ashish.jpg"],
   },
 };
 
@@ -68,14 +69,16 @@ export default function TeamPage() {
     "itemListElement": membersList.map((m, index) => ({
       "@type": "Person",
       "position": index + 1,
+      ...(m.slug === "aashish-jhumle" ? { "@id": FOUNDER_ID } : {}),
       "name": m.name,
       "jobTitle": m.role,
-      "url": `https://smartlygrow.in/team/${m.slug}`,
-      "image": m.image.startsWith("http") ? m.image : `https://smartlygrow.in${m.image}`,
+      "url": m.slug === "aashish-jhumle" ? `${SITE_URL}/founder/ashish-jumle` : `${SITE_URL}/team/${m.slug}`,
+      "image": m.image.startsWith("http") ? m.image : `${SITE_URL}${m.image}`,
       "worksFor": {
         "@type": "Organization",
+        "@id": ORGANIZATION_ID,
         "name": "SmartlyGrow",
-        "url": "https://smartlygrow.in",
+        "url": SITE_URL,
       },
     })),
   };

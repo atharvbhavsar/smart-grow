@@ -73,7 +73,7 @@ export function MediaLightbox({
           )}
           <button
             onClick={onClose}
-            className="p-2.5 rounded-full bg-white/20 hover:bg-white/30 text-white transition-all backdrop-blur-md border border-white/20 shadow-lg cursor-pointer"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 rounded-full bg-white/20 hover:bg-white/30 text-white transition-all backdrop-blur-md border border-white/20 shadow-lg cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
@@ -114,7 +114,7 @@ export function MediaLightbox({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.2 }}
-          className="relative z-40 max-w-4xl w-full max-h-[90vh] flex flex-col bg-white rounded-3xl border border-white/30 overflow-hidden shadow-2xl"
+          className="relative z-40 max-w-4xl w-full max-h-[90dvh] flex flex-col bg-white rounded-3xl border border-white/30 overflow-hidden shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Media Display Area */}

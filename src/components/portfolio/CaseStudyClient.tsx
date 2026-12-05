@@ -127,7 +127,7 @@ export default function CaseStudyClient({
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`py-3.5 px-6 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
+                  className={`py-3.5 px-4 sm:px-6 min-h-[44px] font-extrabold text-xs sm:text-sm uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
                     activeTab === tab.id
                       ? "border-b-2 border-blue-600 text-blue-600 bg-blue-50/50"
                       : "text-slate-500 hover:text-slate-900"
@@ -139,7 +139,7 @@ export default function CaseStudyClient({
             </div>
 
             {/* Tab Content Panels */}
-            <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-xs space-y-8">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-slate-200/80 shadow-xs space-y-8">
               
               {activeTab === "overview" && (
                 <div className="space-y-6">

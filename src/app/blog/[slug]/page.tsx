@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, Clock, Calendar, Share2, MessageSquare, ArrowRight } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import ShareButtons from "@/components/blog/ShareButtons";
+import { FOUNDER_ID, ORGANIZATION_ID, SITE_URL } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -27,24 +28,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${post.title} | SmartlyGrow Blog`,
+    title: `${post.title} — Blog`,
     description: post.summary,
     alternates: {
-      canonical: `https://smartlygrow.in/blog/${slug}`,
+      canonical: `${SITE_URL}/blog/${slug}`,
     },
     openGraph: {
       title: `${post.title} | SmartlyGrow Blog`,
       description: post.summary,
-      url: `https://smartlygrow.in/blog/${slug}`,
+      url: `${SITE_URL}/blog/${slug}`,
       type: "article",
       publishedTime: post.date,
       images: [
         {
           url: "/logo-new.png",
           alt: post.title,
-        }
-      ]
-    }
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${post.title} | SmartlyGrow Blog`,
+      description: post.summary,
+      images: ["/logo-new.png"],
+    },
   };
 }
 
@@ -59,28 +66,37 @@ export default async function BlogDetailPage({ params }: Props) {
   // Find related posts (exclude current)
   const relatedPosts = blogPosts.filter((p) => p.id !== post.id).slice(0, 2);
 
+  const isFounderAuthor = post.author.name === "Ashish Jumle";
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.summary,
-    "image": "https://smartlygrow.in/logo-new.png",
+    "image": `${SITE_URL}/logo-new.png`,
     "datePublished": post.date,
-    "author": {
-      "@type": "Person",
-      "name": "SmartlyGrow Editorial"
-    },
+    "author": isFounderAuthor
+      ? {
+          "@type": "Person",
+          "@id": FOUNDER_ID,
+          "name": "Ashish Jumle",
+          "url": `${SITE_URL}/founder/ashish-jumle`,
+        }
+      : {
+          "@type": "Person",
+          "name": post.author.name,
+        },
     "publisher": {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       "name": "SmartlyGrow",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://smartlygrow.in/logo-new.png"
+        "url": `${SITE_URL}/logo-new.png`
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://smartlygrow.in/blog/${post.id}`
+      "@id": `${SITE_URL}/blog/${post.id}`
     }
   };
 
@@ -136,7 +152,7 @@ export default async function BlogDetailPage({ params }: Props) {
             <span className="text-blue-600 text-xs font-bold uppercase tracking-widest bg-blue-50 px-3 py-1.5 rounded-full">
               {post.category}
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
               {post.title}
             </h1>
             
@@ -212,17 +228,22 @@ export default async function BlogDetailPage({ params }: Props) {
               </div>
 
               {/* Author Block */}
-              <div className="flex items-center gap-3 border-t border-b border-slate-100 py-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={post.author.avatar}
-                  alt={post.author.name}
-                  className="h-10 w-10 rounded-full object-cover border border-slate-100 shadow-2xs"
-                  loading="lazy"
-                />
-                <div>
-                  <p className="text-xs font-bold text-slate-900 leading-none">{post.author.name}</p>
-                  <p className="text-[10px] text-slate-500 font-medium mt-1">{post.author.role}</p>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-b border-slate-100 py-4">
+                <div className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={post.author.avatar}
+                    alt={post.author.name}
+                    className="h-10 w-10 rounded-full object-cover border border-slate-100 shadow-2xs"
+                    loading="lazy"
+                  />
+                  <div>
+                    <p className="text-xs font-bold text-slate-900 leading-none">{post.author.name}</p>
+                    <p className="text-[10px] text-slate-500 font-medium mt-1">{post.author.role}</p>
+                  </div>
+                </div>
+                <div className="lg:hidden">
+                  <ShareButtons postTitle={post.title} />
                 </div>
               </div>
 

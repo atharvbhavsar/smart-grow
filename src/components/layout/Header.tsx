@@ -39,7 +39,7 @@ export function Header() {
           
           {/* Centered Logo */}
           <Link href="/" className="flex-shrink-0 mx-1 sm:mx-2 min-w-0">
-            <Logo showText={true} textSizeClass="text-xl sm:text-2xl" />
+            <Logo showText={true} textSizeClass="text-lg sm:text-2xl" />
           </Link>
 
           {/* Desktop Right Nav Links */}
@@ -70,7 +70,7 @@ export function Header() {
                   <Menu className="h-5 w-5" />
                 </Button>
               } />
-              <SheetContent side="top" showCloseButton={false} className="w-full bg-white/98 backdrop-blur-md p-6 border-b border-slate-100 rounded-b-3xl">
+              <SheetContent side="top" showCloseButton={false} className="w-full max-h-[90dvh] overflow-y-auto bg-white/98 backdrop-blur-md p-5 sm:p-6 border-b border-slate-100 rounded-b-3xl">
                 <div className="flex flex-col gap-6 py-2">
                   {/* Header row */}
                   <div className="flex items-center justify-between border-b border-slate-100 pb-4">
