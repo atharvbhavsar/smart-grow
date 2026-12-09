@@ -8,7 +8,7 @@ import { Button } from "../ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "../ui/sheet";
 import { Menu, X, Download } from "lucide-react";
 
-const ZIP_DOWNLOAD_PATH = "/CN_Lab_24_Questions_C_Formatted_Explained.zip";
+const ZIP_DOWNLOAD_PATH = "/CN_Lab_24_Questions_C_Final_Live_Explanation.zip";
 
 export function Header() {
   const pathname = usePathname();
@@ -64,7 +64,7 @@ export function Header() {
             </Link>
             <a
               href={ZIP_DOWNLOAD_PATH}
-              download="CN_Lab_24_Questions_C_Formatted_Explained.zip"
+              download="CN_Lab_24_Questions_C_Final_Live_Explanation.zip"
               className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs lg:text-sm font-bold px-3 lg:px-4 py-2 shadow-sm shadow-blue-600/20 transition-all hover:-translate-y-0.5 whitespace-nowrap ml-auto shrink-0"
               aria-label="Download CN Lab Questions ZIP"
             >
@@ -77,7 +77,7 @@ export function Header() {
           <div className="md:hidden flex items-center gap-1.5 flex-shrink-0">
             <a
               href={ZIP_DOWNLOAD_PATH}
-              download="CN_Lab_24_Questions_C_Formatted_Explained.zip"
+              download="CN_Lab_24_Questions_C_Final_Live_Explanation.zip"
               className="inline-flex items-center justify-center gap-1 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-2.5 sm:px-3 min-h-[40px] min-w-[40px] shadow-xs transition-colors"
               aria-label="Download CN Lab Questions ZIP"
             >
@@ -129,7 +129,7 @@ export function Header() {
 
                   <a
                     href={ZIP_DOWNLOAD_PATH}
-                    download="CN_Lab_24_Questions_C_Formatted_Explained.zip"
+                    download="CN_Lab_24_Questions_C_Final_Live_Explanation.zip"
                     onClick={() => setIsOpen(false)}
                     className="w-full inline-flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-800 text-white font-bold py-3.5 px-4 rounded-full text-sm tracking-wide cursor-pointer min-h-[48px]"
                   >
