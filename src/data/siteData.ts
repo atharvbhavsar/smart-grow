@@ -1082,7 +1082,7 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Ashish Jumle",
       role: "Founder & CEO",
-      avatar: "/photo/founder-ashish.jpg"
+      avatar: "/photo/founder-ashish.png"
     }
   }
 ];

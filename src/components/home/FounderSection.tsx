@@ -24,12 +24,12 @@ export function FounderSection() {
             className="relative z-20 w-full max-w-[320px] sm:max-w-[360px] mx-auto md:mx-0 md:w-[300px] lg:w-[350px] shrink-0"
           >
             <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-white border-2 border-blue-200 shadow-[0_20px_50px_rgba(15,23,42,0.10)]">
-              <div className="relative aspect-[1024/940] w-full bg-slate-100">
+              <div className="relative aspect-[1309/1202] w-full bg-slate-100">
                 <Image
-                  src="/photo/founder-ashish.jpg"
+                  src="/photo/founder-ashish.png"
                   alt="Ashish Jumle — Founder & CEO of SmartlyGrow"
-                  width={1024}
-                  height={940}
+                  width={1309}
+                  height={1202}
                   quality={95}
                   sizes="(max-width: 768px) 92vw, 350px"
                   className="w-full h-full object-cover object-center select-none"

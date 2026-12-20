@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     siteName: "SmartlyGrow",
     images: [
       {
-        url: "/photo/founder-ashish.jpg",
-        width: 1024,
-        height: 940,
+        url: "/photo/founder-ashish.png",
+        width: 1309,
+        height: 1202,
         alt: "Ashish Jumle and the SmartlyGrow Leadership Team",
       },
     ],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "Our Team | SmartlyGrow Pune",
     description:
       "Meet Founder & CEO Ashish Jumle and the SmartlyGrow marketing, creative, and engineering team.",
-    images: ["/photo/founder-ashish.jpg"],
+    images: ["/photo/founder-ashish.png"],
   },
 };
 

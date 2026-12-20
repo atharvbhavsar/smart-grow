@@ -86,7 +86,7 @@ export const teamProfiles: Record<string, TeamMemberProfile> = {
     introduce: "Ashish Jumle is the Founder & CEO of SmartlyGrow, leading business growth strategy, website engineering, digital marketing, and AI automation systems in Pune, India.",
     introText: "Great brands aren't built by chance. They're built through the right vision, strategy, and execution.",
     experienceYears: 6,
-    image: "/photo/founder-ashish.jpg",
+    image: "/photo/founder-ashish.png",
     availability: "Available for growth consulting",
     aboutText: "With over half a decade of experience in digital acquisition, system analysis, and software workflows, Ashish builds business infrastructures engineered for rapid scaling. He focuses on removing overhead, integrating modern analytics dashboards, and establishing authoritative web channels that turn random traffic into loyal corporate buyers.",
     philosophy: "Eliminate administrative bottlenecks using intelligent triggers. Let digital systems do the busywork so human talent can focus exclusively on creative scaling and strategic product iteration.",

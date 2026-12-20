@@ -29,7 +29,7 @@ export const FOUNDER_DATA = {
   name: "Ashish Jumle",
   role: "Founder & CEO",
   url: `${SITE_URL}/founder/ashish-jumle`,
-  image: `${SITE_URL}/photo/founder-ashish.jpg`,
+  image: `${SITE_URL}/photo/founder-ashish.png`,
   quote:
     "Great brands aren't built by chance. They're built through the right vision, strategy, and execution.",
   shortBio:

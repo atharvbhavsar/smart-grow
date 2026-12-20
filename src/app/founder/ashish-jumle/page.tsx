@@ -63,9 +63,9 @@ export const metadata: Metadata = {
     type: "profile",
     images: [
       {
-        url: "/photo/founder-ashish.jpg",
-        width: 1024,
-        height: 940,
+        url: "/photo/founder-ashish.png",
+        width: 1309,
+        height: 1202,
         alt: "Ashish Jumle — Founder & CEO of SmartlyGrow",
       },
     ],
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title: "Ashish Jumle — Founder & CEO of SmartlyGrow",
     description:
       "Official founder profile of Ashish Jumle, Founder & CEO at SmartlyGrow.",
-    images: ["/photo/founder-ashish.jpg"],
+    images: ["/photo/founder-ashish.png"],
   },
 };
 
@@ -162,12 +162,12 @@ export default function AshishJumleFounderPage() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="md:col-span-5 lg:col-span-4 flex justify-center">
               <div className="w-full max-w-[320px] rounded-2xl sm:rounded-3xl overflow-hidden bg-white border-2 border-blue-200 shadow-lg">
-                <div className="relative aspect-[1024/940] w-full bg-slate-100">
+                <div className="relative aspect-[1309/1202] w-full bg-slate-100">
                   <Image
-                    src="/photo/founder-ashish.jpg"
+                    src="/photo/founder-ashish.png"
                     alt="Ashish Jumle — Founder & CEO of SmartlyGrow"
-                    width={1024}
-                    height={940}
+                    width={1309}
+                    height={1202}
                     priority
                     quality={95}
                     sizes="(max-width: 768px) 90vw, 320px"
